@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import type { AccountData } from "../Types/stellar_account_types";
 import { tryCatch } from "../Helpers/try_catch";
 import { FetchAssetPrices } from "../Helpers/asset_data";
+import moment from "moment";
 
 interface BalancesProps {
   accountData: AccountData;
@@ -19,9 +20,7 @@ type balanceData = {
   price: number;
   value: number;
 };
-// TODO: account balances are doubled
 function Balances({ accountData }: BalancesProps) {
-  const [prices, setPrices] = useState<priceData[]>([]); // probably not necessary because balance has the asset price included.
   const [balanceData, setBalanceData] = useState<balanceData[]>([]);
   useEffect(() => {
     setBalanceData([]);
@@ -32,10 +31,10 @@ function Balances({ accountData }: BalancesProps) {
             FetchAssetPrices(
               bal.asset_code,
               bal.issuer,
-              "2026-06-03",
-              "2026-06-03",
+              moment().subtract(1, "days").format("YYYY-MM-DD"),
+              moment().subtract(1, "days").format("YYYY-MM-DD"),
             ),
-          ), // TODO: date should be string rep like this of the current date minus 1 day
+          ),
         ]).then(([assetPriceData]) => {
           if (!assetPriceData.error && assetPriceData.data[0]) {
             const assetPrice = assetPriceData.data[0].usd_price;

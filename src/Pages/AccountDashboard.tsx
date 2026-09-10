@@ -108,7 +108,7 @@ function AccountDashboard() {
           <div className="mb-6">
             <button
               onClick={handleBackToSearch}
-              className="text-blue-600 hover:text-blue-800 flex items-center"
+              className="text-blue-600 hover:text-blue-800 flex items-center cursor-pointer"
             >
               <svg
                 className="h-4 w-4 mr-2"
@@ -140,7 +140,7 @@ function AccountDashboard() {
                 </p>
               </div>
               <button
-                className="text-gray-400 hover:text-gray-600 flex items-center gap-1"
+                className="text-gray-400 hover:text-gray-600 flex items-center gap-1 cursor-pointer"
                 onClick={() => {
                   if (accountData?.address) {
                     if (navigator.clipboard == undefined) {
@@ -202,7 +202,7 @@ function AccountDashboard() {
             <div className="border-b border-gray-200">
               <nav className="flex space-x-8 px-6">
                 <button
-                  className={`py-4 px-1 border-b-2 font-medium text-sm ${
+                  className={`py-4 px-1 border-b-2 font-medium text-sm cursor-pointer ${
                     activeTab === "overview"
                       ? "border-blue-500 text-blue-600"
                       : "border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300"
@@ -212,7 +212,7 @@ function AccountDashboard() {
                   Overview
                 </button>
                 <button
-                  className={`py-4 px-1 border-b-2 font-medium text-sm ${
+                  className={`py-4 px-1 border-b-2 font-medium text-sm cursor-pointer ${
                     activeTab === "transactions"
                       ? "border-blue-500 text-blue-600"
                       : "border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300"
@@ -222,7 +222,7 @@ function AccountDashboard() {
                   Transactions
                 </button>
                 <button
-                  className={`py-4 px-1 border-b-2 font-medium text-sm ${
+                  className={`py-4 px-1 border-b-2 font-medium text-sm cursor-pointer ${
                     activeTab === "analytics"
                       ? "border-blue-500 text-blue-600"
                       : "border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300"

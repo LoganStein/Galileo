@@ -24,7 +24,7 @@
 	},
 
 	// Use 'postCreateCommand' to run commands after the container is created.
-	// "postCreateCommand": "yarn install"
+	"postCreateCommand": "sudo apt update && sudo apt install ripgrep"
 
 	// Configure tool-specific properties.
 	// "customizations": {},

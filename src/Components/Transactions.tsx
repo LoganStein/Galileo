@@ -3,6 +3,7 @@ import { mapPaymetsData } from "../Helpers/account_data";
 import { FetchFromUrl } from "../Helpers/stellar_api_client";
 import { tryCatch } from "../Helpers/try_catch";
 import type { AccountData, Payment } from "../Types/stellar_account_types";
+import TransactionRow from "./TransactionRow";
 
 interface TransactionProps {
   transactionHistory: Payment[];
@@ -59,43 +60,14 @@ function Transactions({ transactionHistory, accountData }: TransactionProps) {
           </thead>
           <tbody className="bg-white divide-y divide-gray-200">
             {transactions.slice(start, end).map((tx) => (
-              <tr key={tx.id}>
-                <td className="px-6 py-4 whitespacetransactions[transactions.length - 1].prev_page-nowrap text-sm text-gray-500">
-                  {tx.created}
-                </td>
-                <td className="px-6 py-4 whitespace-nowrap">
-                  <span
-                    className={`px-2 inline-flex text-xs leading-5 font-semibold rounded-full ${
-                      tx.to === accountData.address
-                        ? "bg-green-100 text-green-800"
-                        : "bg-red-100 text-red-800"
-                    }`}
-                  >
-                    {tx.to === accountData.address ? "Received" : "Sent"}
-                  </span>
-                </td>
-                <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
-                  {tx.amount}
-                </td>
-                <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                  {tx.asset_type !== "native" ? tx.asset_code : "XLM"}
-                </td>
-                <td className="px-6 py-4 whitespace-nowrap text-sm font-medium">
-                  <a
-                    href={`https://stellar.expert/explorer/public/tx/${tx.id}`}
-                    className="text-blue-600 hover:text-blue-900"
-                  >
-                    View
-                  </a>
-                </td>
-              </tr>
+              <TransactionRow tx={tx} accountData={accountData} />
             ))}
           </tbody>
         </table>
       </div>
       <div className="mt-4 flex justify-between items-center">
         <button
-          className="px-4 py-2 bg-gray-200 text-gray-700 rounded-md hover:bg-gray-300"
+          className={`px-4 py-2 bg-gray-200 text-gray-700 rounded-md hover:bg-gray-300 ${start === 0 ? "opacity-50 cursor-not-allowed" : ""}`}
           onClick={() => {
             if (start > 0) {
               setStart(start - PAGINATION);
