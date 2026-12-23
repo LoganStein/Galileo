@@ -286,7 +286,7 @@ function AccountDashboard() {
                             <div>
                               <div className="font-medium">
                                 {tx.to === accountData.address
-                                  ? "Recieved"
+                                  ? "Received"
                                   : "Sent"}
                               </div>
                               <div className="text-sm text-gray-500">

@@ -96,12 +96,12 @@ function Balances({ accountData }: BalancesProps) {
               >
                 Asset Price
               </th>
-              {/* TODO: what is asset column for? */}
+              {/* TODO: what is this column for? */}
               <th
                 scope="col"
                 className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
               >
-                Asset
+                something
               </th>
               <th
                 scope="col"
