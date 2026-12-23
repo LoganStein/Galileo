@@ -1,7 +1,6 @@
 import type { AssetPrice } from "../Types/asset_types";
 import type {
   AccountData,
-  Balance,
   Payment,
   StellarAccount,
   StellarPayment,

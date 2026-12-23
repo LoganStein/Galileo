@@ -8,11 +8,6 @@ interface BalancesProps {
   accountData: AccountData;
 }
 
-type priceData = {
-  assetCode: string;
-  usdPrice: number;
-};
-
 type balanceData = {
   assetCode?: string;
   assetIssuer?: string;

@@ -43,7 +43,6 @@ function TransactionRow({ tx, accountData }: TransactionRowProps) {
       </td>
     </tr>
   );
-  const rowDetailed = {/* TODO: implement a dropdown that opens up and displays more information about the transaction such as the sender */};
   return row;
 }
 

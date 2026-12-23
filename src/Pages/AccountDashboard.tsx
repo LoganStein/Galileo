@@ -4,11 +4,7 @@ import { tryCatch } from "../Helpers/try_catch";
 import { toast, ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 
-import {
-  FetchAccount,
-  FetchFromUrl,
-  FetchPayments,
-} from "../Helpers/stellar_api_client";
+import { FetchAccount, FetchPayments } from "../Helpers/stellar_api_client";
 import {
   getBalance,
   getWalletValue,
@@ -19,7 +15,6 @@ import type { AccountData, Payment } from "../Types/stellar_account_types";
 import Footer from "../Components/Footer";
 import Analytics from "../Components/Analytics";
 import Transactions from "../Components/Transactions";
-import AssetPriceHistoryGraph from "../Components/AssetPriceHistoryGraph";
 import Balances from "../Components/Balances";
 
 function AccountDashboard() {
